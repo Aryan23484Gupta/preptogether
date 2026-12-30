@@ -7,3 +7,7 @@ ios/
 .env.*
 !.env.example
 expo-env.d.ts
+
+# The installable app and the key that signs it. Never share the key.
+*.apk
+signing/

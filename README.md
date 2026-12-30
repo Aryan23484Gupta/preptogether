@@ -69,6 +69,9 @@ npm run dev
 
 Open http://localhost:5173. The website sends all `/api` requests to the server.
 
+To use your online server instead, copy `client/.env.example` to `client/.env`, write the address in
+`VITE_API_URL`, and start the website again. Then you need only terminal 2. This changes your real online data.
+
 To try two students on one computer, use two different browsers, or one normal and one private window.
 
 A link with `localhost` works only on your own computer. To invite a friend, put the site online first (step 5).
@@ -109,6 +112,13 @@ A free service may go to sleep when nobody uses it. The first page then takes lo
 
 To test this mode on your own computer: run `npm run build` in `client`, run `npm start` in `server`,
 and open http://localhost:5000.
+
+### The website on Vercel, the server on Render
+
+You can also put only the website on Vercel. In Vercel, set **Root Directory** to `client`. The file
+`client/vercel.json` sends every `/api` request to the server on Render, and opens the right page when someone
+uses a link or reloads. If the address of the server changes, change it in that file and deploy again.
+`VITE_API_URL` is only for `npm run dev` and has no effect on Vercel.
 
 ## 6. Add a new exam
 
