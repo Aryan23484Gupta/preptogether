@@ -1,0 +1,1394 @@
+{
+  "exams": [
+    {
+      "id": "sebi-grade-a",
+      "name": "SEBI Grade A",
+      "about": "Assistant Manager in the Securities and Exchange Board of India",
+      "status": "open",
+      "streams": [
+        {
+          "id": "it",
+          "name": "Information Technology",
+          "shortName": "IT",
+          "status": "open",
+          "dailyPractice": [
+            { "id": "quant", "name": "Quant" },
+            { "id": "reasoning", "name": "Reasoning" },
+            { "id": "english", "name": "English" },
+            { "id": "current-affairs", "name": "Current affairs" }
+          ],
+          "details": {
+            "notice": "This pattern is from the 2025-26 cycle. It may change. Always check the official notification.",
+            "facts": [
+              {
+                "label": "Full 2026 notification",
+                "value": "29 January 2027"
+              },
+              {
+                "label": "IT posts",
+                "value": "10"
+              }
+            ],
+            "phases": [
+              {
+                "name": "Phase 1",
+                "role": "For shortlisting only",
+                "papers": ["phase1-paper1", "phase1-paper2"],
+                "rule": "You need 40% overall."
+              },
+              {
+                "name": "Phase 2",
+                "role": "85% of the final result",
+                "papers": ["phase2-paper1", "phase2-paper2"],
+                "rule": "You need 50% overall. Paper 1 counts 1/3 and Paper 2 counts 2/3."
+              },
+              {
+                "name": "Phase 3",
+                "role": "15% of the final result",
+                "papers": [],
+                "rule": "Interview"
+              }
+            ],
+            "rules": [
+              "A wrong MCQ answer loses 1/4 of its marks."
+            ]
+          },
+          "papers": [
+            {
+              "id": "phase1-paper1",
+              "phase": "Phase 1",
+              "name": "Paper 1",
+              "title": "Aptitude, English and awareness",
+              "marks": 100,
+              "minutes": 60,
+              "passPercent": 30,
+              "counts": "For shortlisting only. 80 questions, 20 from each subject.",
+              "finalPercent": 0,
+              "subjects": "General awareness, English, quant, reasoning",
+              "shortTitle": "Aptitude"
+            },
+            {
+              "id": "phase1-paper2",
+              "phase": "Phase 1",
+              "name": "Paper 2",
+              "title": "IT subjects",
+              "marks": 100,
+              "minutes": 40,
+              "passPercent": 40,
+              "counts": "For shortlisting only.",
+              "finalPercent": 0,
+              "subjects": "IT subjects",
+              "shortTitle": "IT subjects"
+            },
+            {
+              "id": "phase2-paper1",
+              "phase": "Phase 2",
+              "name": "Paper 1",
+              "title": "Descriptive English",
+              "marks": 100,
+              "minutes": 60,
+              "passPercent": 30,
+              "counts": "About 28% of the final result.",
+              "finalPercent": 28,
+              "subjects": "Descriptive English",
+              "shortTitle": "Writing"
+            },
+            {
+              "id": "phase2-paper2",
+              "phase": "Phase 2",
+              "name": "Paper 2",
+              "title": "Coding",
+              "marks": 100,
+              "minutes": 180,
+              "passPercent": 40,
+              "counts": "About 57% of the final result: the most important paper.",
+              "finalPercent": 57,
+              "subjects": "Coding questions (MCQ)",
+              "shortTitle": "Coding"
+            }
+          ],
+          "guide": {
+            "sources": [
+              "Marks for each IT subject are from the official SEBI notification of 2025. SEBI calls them indicative.",
+              "Past questions for Phase 1 Paper 1 are from coaching site reviews of the 2024 and 2025 papers. SEBI does not publish them.",
+              "The essay, precis and comprehension marks are from reviews of the 2024 and 2025 papers.",
+              "The study order, the priority of IT and writing topics, and the lists of what to study are suggestions, not official."
+            ]
+          },
+          "steps": [
+            {
+              "id": "quantitative-aptitude",
+              "section": "Phase 1 Paper 1: Aptitude, English and awareness",
+              "name": "Quantitative aptitude",
+              "marks": [
+                { "paper": "phase1-paper1", "marks": 25 }
+              ],
+              "why": "Start with the basic chapters. Percentage, ratio and averages are used in almost every later chapter, and data interpretation needs all of them.",
+              "topics": [
+                {
+                  "id": "quant-number-system",
+                  "name": "Number system",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 1, "2025": 0 },
+                  "covers": ["HCF and LCM", "divisibility", "remainders", "unit digit"]
+                },
+                {
+                  "id": "quant-approximation-and-simplification",
+                  "name": "Approximation and simplification",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 0, "2025": 5 },
+                  "covers": ["BODMAS", "rounding quickly", "squares, roots and fractions to remember"]
+                },
+                {
+                  "id": "quant-percentage",
+                  "name": "Percentage",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 1 },
+                  "covers": ["percentage change", "successive change", "fraction to percentage"]
+                },
+                {
+                  "id": "quant-ratio-proportion-and-partnership",
+                  "name": "Ratio, proportion and partnership",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["ratios", "direct and inverse proportion", "sharing profit"]
+                },
+                {
+                  "id": "quant-averages",
+                  "name": "Averages",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["average of a group", "adding or removing a member", "weighted average"]
+                },
+                {
+                  "id": "quant-ages",
+                  "name": "Ages",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 1, "2025": 0 },
+                  "covers": ["present, past and future ages", "ages in a ratio"]
+                },
+                {
+                  "id": "quant-profit-and-loss",
+                  "name": "Profit and loss",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 1, "2025": 0 },
+                  "covers": ["cost, selling and marked price", "discount", "successive discounts"]
+                },
+                {
+                  "id": "quant-simple-and-compound-interest",
+                  "name": "Simple and compound interest",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 1, "2025": 2 },
+                  "covers": ["formulas", "difference between SI and CI", "half-yearly interest", "instalments"]
+                },
+                {
+                  "id": "quant-mixture-and-alligation",
+                  "name": "Mixture and alligation",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 1, "2025": 1 },
+                  "covers": ["rule of alligation", "replacing a part of a mixture", "mean price"]
+                },
+                {
+                  "id": "quant-time-and-work",
+                  "name": "Time and work",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["work per day", "working together", "pipes and cisterns"]
+                },
+                {
+                  "id": "quant-speed-time-and-distance",
+                  "name": "Speed, time and distance",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["relative speed", "trains", "boats and streams"]
+                },
+                {
+                  "id": "quant-mensuration",
+                  "name": "Mensuration",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 1 },
+                  "covers": ["area and perimeter", "volume and surface of cube, cylinder, cone and sphere"]
+                },
+                {
+                  "id": "quant-number-series",
+                  "name": "Number series",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 3, "2025": 3 },
+                  "covers": ["missing number", "wrong number", "difference, square, cube and mixed patterns"]
+                },
+                {
+                  "id": "quant-quadratic-equations",
+                  "name": "Quadratic equations",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 4, "2025": 0 },
+                  "covers": ["solving two equations", "comparing x and y", "sign method"]
+                },
+                {
+                  "id": "quant-permutation-combination-and-probability",
+                  "name": "Permutation, combination and probability",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["counting rules", "arrangements", "selections", "dice, cards and balls"]
+                },
+                {
+                  "id": "quant-data-interpretation",
+                  "name": "Data interpretation",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 8, "2025": 7 },
+                  "covers": ["line graph, bar graph, pie chart and table", "caselet (data in a paragraph)", "percentages, ratios and averages from data", "missing data"]
+                },
+                {
+                  "id": "quant-data-sufficiency-quant",
+                  "name": "Data sufficiency (quant)",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["deciding which statements are enough, without solving fully"]
+                }
+              ]
+            },
+            {
+              "id": "reasoning",
+              "section": "Phase 1 Paper 1: Aptitude, English and awareness",
+              "name": "Reasoning",
+              "marks": [
+                { "paper": "phase1-paper1", "marks": 25 }
+              ],
+              "why": "Short chapters come first. Seating arrangement and puzzles come after them, and they are more than half of the past questions.",
+              "topics": [
+                {
+                  "id": "reason-alphabet-and-number-series",
+                  "name": "Alphabet and number series",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 3, "2025": 3 },
+                  "covers": ["letter series", "letter and number series", "word rearrangement"]
+                },
+                {
+                  "id": "reason-coding-and-decoding",
+                  "name": "Coding and decoding",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["letter, number and sentence coding", "new pattern coding"]
+                },
+                {
+                  "id": "reason-direction-sense",
+                  "name": "Direction sense",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["turns and distance", "shortest distance", "shadow questions"]
+                },
+                {
+                  "id": "reason-blood-relations",
+                  "name": "Blood relations",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 3, "2025": 0 },
+                  "covers": ["family tree", "coded relations"]
+                },
+                {
+                  "id": "reason-order-and-ranking",
+                  "name": "Order and ranking",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 0, "2025": 3 },
+                  "covers": ["position from top and bottom", "comparing height, weight and marks"]
+                },
+                {
+                  "id": "reason-inequality",
+                  "name": "Inequality",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["direct and coded inequality", "joining two statements"]
+                },
+                {
+                  "id": "reason-syllogism",
+                  "name": "Syllogism",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["all, some and no statements", "possibility cases", "Venn diagrams"]
+                },
+                {
+                  "id": "reason-seating-arrangement",
+                  "name": "Seating arrangement",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 8, "2025": 4 },
+                  "covers": ["linear, double row, circular and square", "people facing in and out"]
+                },
+                {
+                  "id": "reason-puzzles",
+                  "name": "Puzzles",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 4, "2025": 8 },
+                  "covers": ["floor, box, month, day and line puzzles", "puzzles with two or three facts for each person"]
+                },
+                {
+                  "id": "reason-machine-input-and-output",
+                  "name": "Machine input and output",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["finding the rule for each step", "words and numbers together"]
+                },
+                {
+                  "id": "reason-critical-reasoning",
+                  "name": "Critical reasoning",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 2, "2025": 2 },
+                  "covers": ["statement and assumption", "conclusion", "argument", "cause and effect"]
+                },
+                {
+                  "id": "reason-data-sufficiency-reasoning",
+                  "name": "Data sufficiency (reasoning)",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["deciding which statements are enough to answer"]
+                }
+              ]
+            },
+            {
+              "id": "english-language",
+              "section": "Phase 1 Paper 1: Aptitude, English and awareness",
+              "name": "English language",
+              "marks": [
+                { "paper": "phase1-paper1", "marks": 25 }
+              ],
+              "why": "Words and grammar come first, then full passages. Reading daily also helps the descriptive paper in Phase 2.",
+              "topics": [
+                {
+                  "id": "eng-vocabulary",
+                  "name": "Vocabulary",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["synonyms and antonyms", "confusing words", "spelling"]
+                },
+                {
+                  "id": "eng-error-detection",
+                  "name": "Error detection",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 4, "2025": 3 },
+                  "covers": ["subject and verb", "tenses", "articles", "prepositions", "pronouns"]
+                },
+                {
+                  "id": "eng-sentence-improvement",
+                  "name": "Sentence improvement",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["better phrase for the marked part", "grammar and style"]
+                },
+                {
+                  "id": "eng-idioms-and-phrases",
+                  "name": "Idioms and phrases",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 0, "2025": 3 },
+                  "covers": ["common idioms", "phrasal verbs", "use in a sentence"]
+                },
+                {
+                  "id": "eng-fillers",
+                  "name": "Fillers",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 5, "2025": 4 },
+                  "covers": ["single and double fillers", "choosing by meaning and by grammar"]
+                },
+                {
+                  "id": "eng-word-interchange",
+                  "name": "Word interchange",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 4, "2025": 3 },
+                  "covers": ["finding two words in the wrong places", "checking grammar and meaning"]
+                },
+                {
+                  "id": "eng-cloze-test",
+                  "name": "Cloze test",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 0 },
+                  "covers": ["passage with blanks", "meaning of the whole passage first"]
+                },
+                {
+                  "id": "eng-sentence-rearrangement",
+                  "name": "Sentence rearrangement",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 0, "2025": 2 },
+                  "covers": ["first and last sentence", "linking words", "para jumbles"]
+                },
+                {
+                  "id": "eng-reading-comprehension",
+                  "name": "Reading comprehension",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 7, "2025": 5 },
+                  "covers": ["main idea", "direct and inference questions", "tone", "meaning of words in the passage"]
+                }
+              ]
+            },
+            {
+              "id": "general-awareness",
+              "section": "Phase 1 Paper 1: Aptitude, English and awareness",
+              "name": "General awareness",
+              "marks": [
+                { "paper": "phase1-paper1", "marks": 25 }
+              ],
+              "why": "Learn the financial basics now. News gets old, so read a little every day and revise it close to the exam.",
+              "topics": [
+                {
+                  "id": "ga-financial-sector-basics",
+                  "name": "Financial sector basics",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 4, "2025": 0 },
+                  "covers": ["SEBI and its role", "shares, bonds, mutual funds, derivatives and IPO", "stock exchanges", "RBI, repo rate, CRR and SLR"]
+                },
+                {
+                  "id": "ga-financial-and-economic-news",
+                  "name": "Financial and economic news",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 2, "2025": 4 },
+                  "covers": ["SEBI, RBI and government decisions", "budget", "GDP, inflation and trade", "mergers and agreements"]
+                },
+                {
+                  "id": "ga-government-schemes-and-programmes",
+                  "name": "Government schemes and programmes",
+                  "priority": "high",
+                  "pastQuestions": { "2024": 4, "2025": 3 },
+                  "covers": ["aim, ministry, year and who gets the benefit", "financial and social schemes"]
+                },
+                {
+                  "id": "ga-reports-and-indices",
+                  "name": "Reports and indices",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 2, "2025": 1 },
+                  "covers": ["index name, who publishes it, and the rank of India"]
+                },
+                {
+                  "id": "ga-static-facts-linked-to-news",
+                  "name": "Static facts linked to news",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 0, "2025": 4 },
+                  "covers": ["headquarters", "currencies and capitals", "national institutions", "important days"]
+                },
+                {
+                  "id": "ga-people-and-appointments",
+                  "name": "People and appointments",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 0, "2025": 2 },
+                  "covers": ["new heads of national and international bodies"]
+                },
+                {
+                  "id": "ga-awards-and-honours",
+                  "name": "Awards and honours",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 2, "2025": 1 },
+                  "covers": ["national and international awards", "books and authors"]
+                },
+                {
+                  "id": "ga-sports",
+                  "name": "Sports",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 2, "2025": 2 },
+                  "covers": ["recent winners", "venues", "trophies", "Indian players"]
+                },
+                {
+                  "id": "ga-places-in-news",
+                  "name": "Places in news",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 2, "2025": 1 },
+                  "covers": ["cities, countries and sites in the news", "summits and where they happened"]
+                },
+                {
+                  "id": "ga-first-in-news",
+                  "name": "First in news",
+                  "priority": "medium",
+                  "pastQuestions": { "2024": 2, "2025": 1 },
+                  "covers": ["first person, place or company to do something"]
+                },
+                {
+                  "id": "ga-science-and-technology",
+                  "name": "Science and technology",
+                  "priority": "low",
+                  "pastQuestions": { "2024": 0, "2025": 1 },
+                  "covers": ["space, defence and digital technology news"]
+                }
+              ]
+            },
+            {
+              "id": "programming-concepts",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Programming concepts",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 30 }
+              ],
+              "why": "The largest part of this paper, and the base for all coding in Phase 2.",
+              "topics": [
+                {
+                  "id": "prog-iteration",
+                  "name": "Iteration",
+                  "priority": "high",
+                  "covers": ["for, while and do-while loops", "break and continue", "nested loops and counting how often they run", "loop dry-run questions"]
+                },
+                {
+                  "id": "prog-functions",
+                  "name": "Functions",
+                  "priority": "high",
+                  "covers": ["defining and calling functions", "return values", "function overloading", "library and user functions"]
+                },
+                {
+                  "id": "prog-parameter-passing",
+                  "name": "Parameter passing",
+                  "priority": "high",
+                  "covers": ["call by value", "call by reference", "pointers as parameters", "arrays as parameters", "output questions"]
+                },
+                {
+                  "id": "prog-scope-of-variables",
+                  "name": "Scope of variables",
+                  "priority": "high",
+                  "covers": ["local, global and static variables", "block scope", "lifetime of a variable", "variables with the same name"]
+                },
+                {
+                  "id": "prog-binding",
+                  "name": "Binding",
+                  "priority": "medium",
+                  "covers": ["early (static) and late (dynamic) binding", "virtual functions", "static and dynamic scoping"]
+                },
+                {
+                  "id": "prog-recursion",
+                  "name": "Recursion",
+                  "priority": "high",
+                  "covers": ["base case and recursive case", "call stack", "factorial, Fibonacci, Tower of Hanoi", "tail recursion", "finding the output"]
+                },
+                {
+                  "id": "prog-exception-handling",
+                  "name": "Exception handling",
+                  "priority": "medium",
+                  "covers": ["try, catch, finally, throw and throws", "checked and unchecked exceptions", "order of catch blocks"]
+                },
+                {
+                  "id": "prog-functional-and-logic-programming",
+                  "name": "Functional and logic programming",
+                  "priority": "low",
+                  "covers": ["pure functions", "lambda, map, filter and reduce", "higher-order functions", "basic ideas of Prolog: facts, rules, queries"]
+                }
+              ]
+            },
+            {
+              "id": "algorithms",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Algorithms",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 10 },
+                { "paper": "phase2-paper2", "marks": 30 }
+              ],
+              "why": "It counts twice: 10 marks here and 30 marks in the coding paper of Phase 2. If trees or graphs are new to you, read those topics in data structures first.",
+              "topics": [
+                {
+                  "id": "algo-searching",
+                  "name": "Searching",
+                  "priority": "high",
+                  "covers": ["linear search", "binary search", "time complexity", "binary search on a rotated array"]
+                },
+                {
+                  "id": "algo-sorting",
+                  "name": "Sorting",
+                  "priority": "high",
+                  "covers": ["bubble, selection, insertion, merge, quick and heap sort", "stable sorting", "best, average and worst case"]
+                },
+                {
+                  "id": "algo-divide-and-conquer",
+                  "name": "Divide and conquer",
+                  "priority": "high",
+                  "covers": ["the idea", "merge sort and quick sort", "recurrences and the Master theorem"]
+                },
+                {
+                  "id": "algo-tree-and-graph-traversals",
+                  "name": "Tree and graph traversals",
+                  "priority": "high",
+                  "covers": ["BFS and DFS", "tree traversals", "topological sort", "adjacency list and matrix"]
+                },
+                {
+                  "id": "algo-connected-components",
+                  "name": "Connected components",
+                  "priority": "medium",
+                  "covers": ["counting components with BFS or DFS", "union-find", "strongly connected components"]
+                },
+                {
+                  "id": "algo-greedy",
+                  "name": "Greedy",
+                  "priority": "high",
+                  "covers": ["activity selection", "fractional knapsack", "Huffman coding", "when greedy fails"]
+                },
+                {
+                  "id": "algo-spanning-trees",
+                  "name": "Spanning trees",
+                  "priority": "medium",
+                  "covers": ["Prim", "Kruskal", "cost of the minimum spanning tree", "number of edges"]
+                },
+                {
+                  "id": "algo-shortest-paths",
+                  "name": "Shortest paths",
+                  "priority": "high",
+                  "covers": ["Dijkstra", "Bellman-Ford", "Floyd-Warshall", "negative edges"]
+                },
+                {
+                  "id": "algo-backtracking",
+                  "name": "Backtracking",
+                  "priority": "medium",
+                  "covers": ["N-Queens", "permutations and subsets", "maze and Sudoku", "pruning"]
+                },
+                {
+                  "id": "algo-dynamic-programming",
+                  "name": "Dynamic programming",
+                  "priority": "high",
+                  "covers": ["memoization and tabulation", "0/1 knapsack", "longest common subsequence", "coin change", "matrix chain multiplication"]
+                },
+                {
+                  "id": "algo-pattern-searching",
+                  "name": "Pattern searching",
+                  "priority": "medium",
+                  "covers": ["naive search", "KMP", "Rabin-Karp", "time complexity"]
+                }
+              ]
+            },
+            {
+              "id": "database-concepts",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Database concepts",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 10 }
+              ],
+              "why": "Learn this before SQL. Keys and normal forms come up again and again.",
+              "topics": [
+                {
+                  "id": "db-er-model",
+                  "name": "ER model",
+                  "priority": "medium",
+                  "covers": ["entities, attributes and relationships", "cardinality", "weak entity", "ER diagram to tables"]
+                },
+                {
+                  "id": "db-relational-model",
+                  "name": "Relational model",
+                  "priority": "medium",
+                  "covers": ["tables, tuples and domains", "schema and instance", "degree and cardinality"]
+                },
+                {
+                  "id": "db-integrity-constraints",
+                  "name": "Integrity constraints",
+                  "priority": "high",
+                  "covers": ["primary, candidate, super and foreign keys", "not null, unique and check", "referential integrity"]
+                },
+                {
+                  "id": "db-normal-forms",
+                  "name": "Normal forms",
+                  "priority": "high",
+                  "covers": ["functional dependency", "1NF, 2NF, 3NF and BCNF", "finding candidate keys", "lossless join"]
+                },
+                {
+                  "id": "db-relational-algebra",
+                  "name": "Relational algebra",
+                  "priority": "medium",
+                  "covers": ["selection, projection, union, difference, product and joins", "division", "query to expression"]
+                },
+                {
+                  "id": "db-tuple-calculus",
+                  "name": "Tuple calculus",
+                  "priority": "low",
+                  "covers": ["reading simple tuple calculus expressions", "safe expressions", "compared with relational algebra"]
+                },
+                {
+                  "id": "db-file-organisation",
+                  "name": "File organisation",
+                  "priority": "low",
+                  "covers": ["heap, sequential and hash files", "blocks and records"]
+                },
+                {
+                  "id": "db-indexing-with-b-and-bplus-trees",
+                  "name": "Indexing with B and B+ trees",
+                  "priority": "medium",
+                  "covers": ["primary, secondary and clustered index", "order of a B tree", "insert and search", "B tree compared with B+ tree"]
+                },
+                {
+                  "id": "db-transactions",
+                  "name": "Transactions",
+                  "priority": "high",
+                  "covers": ["ACID properties", "commit and rollback", "states of a transaction", "schedules and serializability"]
+                },
+                {
+                  "id": "db-concurrency-control",
+                  "name": "Concurrency control",
+                  "priority": "medium",
+                  "covers": ["locks and two-phase locking", "deadlock", "timestamp ordering", "dirty read and lost update"]
+                }
+              ]
+            },
+            {
+              "id": "sql-queries",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "SQL queries",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 10 }
+              ],
+              "why": "Easy marks when you write queries by hand and check them.",
+              "topics": [
+                {
+                  "id": "sql-select",
+                  "name": "Select",
+                  "priority": "high",
+                  "covers": ["where, order by, distinct and limit", "like, between and null", "order in which a query runs"]
+                },
+                {
+                  "id": "sql-update-delete-truncate-alter",
+                  "name": "Update, delete, truncate, alter",
+                  "priority": "medium",
+                  "covers": ["change, remove and empty a table", "alter table", "delete compared with truncate and drop", "DDL and DML"]
+                },
+                {
+                  "id": "sql-aggregate-functions",
+                  "name": "Aggregate functions",
+                  "priority": "high",
+                  "covers": ["count, sum, avg, min and max", "group by", "having compared with where", "null in aggregates"]
+                },
+                {
+                  "id": "sql-inner-join",
+                  "name": "Inner join",
+                  "priority": "high",
+                  "covers": ["join on a condition", "self join", "natural join", "number of rows in the result"]
+                },
+                {
+                  "id": "sql-outer-joins",
+                  "name": "Outer joins",
+                  "priority": "high",
+                  "covers": ["left, right and full outer join", "nulls in the result", "finding rows without a match"]
+                },
+                {
+                  "id": "sql-union-intersection-except",
+                  "name": "Union, intersection, except",
+                  "priority": "medium",
+                  "covers": ["union and union all", "intersect", "except or minus", "rules for columns"]
+                },
+                {
+                  "id": "sql-in-and-exists",
+                  "name": "In and exists",
+                  "priority": "medium",
+                  "covers": ["in, not in, exists and not exists", "the null problem with not in"]
+                },
+                {
+                  "id": "sql-nested-queries",
+                  "name": "Nested queries",
+                  "priority": "high",
+                  "covers": ["subquery in where, from and select", "correlated subquery", "any and all", "nth highest salary"]
+                },
+                {
+                  "id": "sql-views",
+                  "name": "Views",
+                  "priority": "low",
+                  "covers": ["create and drop a view", "which views can be updated", "why views are useful"]
+                }
+              ]
+            },
+            {
+              "id": "data-analytics-python-or-r",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Data analytics, Python or R",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 10 }
+              ],
+              "why": "Pick Python if you are new to both. It also helps in the coding paper.",
+              "topics": [
+                {
+                  "id": "analytics-lists",
+                  "name": "Lists",
+                  "priority": "high",
+                  "covers": ["create, append, insert, remove and sort", "list comprehension", "copy compared with reference"]
+                },
+                {
+                  "id": "analytics-dictionaries-and-sets",
+                  "name": "Dictionaries and sets",
+                  "priority": "high",
+                  "covers": ["keys and values", "get, items and update", "set union, intersection and difference"]
+                },
+                {
+                  "id": "analytics-slicing",
+                  "name": "Slicing",
+                  "priority": "high",
+                  "covers": ["start, stop and step", "negative index", "slicing strings, lists and arrays"]
+                },
+                {
+                  "id": "analytics-functions-and-classes",
+                  "name": "Functions and classes",
+                  "priority": "medium",
+                  "covers": ["def, default and variable arguments", "lambda", "class, init and self"]
+                },
+                {
+                  "id": "analytics-file-management",
+                  "name": "File management",
+                  "priority": "low",
+                  "covers": ["open, read, write and close", "file modes", "with statement"]
+                },
+                {
+                  "id": "analytics-regex",
+                  "name": "Regex",
+                  "priority": "medium",
+                  "covers": ["re.search, re.match, re.findall and re.sub", "common patterns"]
+                },
+                {
+                  "id": "analytics-dataframes",
+                  "name": "Dataframes",
+                  "priority": "high",
+                  "covers": ["Series and DataFrame", "loc and iloc", "filter", "groupby", "missing values"]
+                },
+                {
+                  "id": "analytics-import-and-export",
+                  "name": "Import and export",
+                  "priority": "low",
+                  "covers": ["read_csv, read_excel and to_csv", "useful options"]
+                },
+                {
+                  "id": "analytics-data-reshaping",
+                  "name": "Data reshaping",
+                  "priority": "medium",
+                  "covers": ["merge and concat", "pivot and melt", "stack and unstack"]
+                },
+                {
+                  "id": "analytics-charts-and-graphs",
+                  "name": "Charts and graphs",
+                  "priority": "low",
+                  "covers": ["line, bar, histogram, scatter and box plot", "which chart fits which data"]
+                },
+                {
+                  "id": "analytics-data-mining",
+                  "name": "Data mining",
+                  "priority": "medium",
+                  "covers": ["classification, clustering and association rules", "training and test data", "overfitting"]
+                }
+              ]
+            },
+            {
+              "id": "data-warehousing",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Data warehousing",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 5 }
+              ],
+              "why": "Few marks and little to learn. Do it after databases.",
+              "topics": [
+                {
+                  "id": "dw-data-models",
+                  "name": "Data models",
+                  "priority": "high",
+                  "covers": ["star, snowflake and galaxy schema", "fact and dimension tables", "OLTP compared with OLAP"]
+                },
+                {
+                  "id": "dw-metadata",
+                  "name": "Metadata",
+                  "priority": "low",
+                  "covers": ["technical, business and operational metadata"]
+                },
+                {
+                  "id": "dw-extraction",
+                  "name": "Extraction",
+                  "priority": "medium",
+                  "covers": ["full and incremental extraction", "data sources", "staging area"]
+                },
+                {
+                  "id": "dw-cleaning",
+                  "name": "Cleaning",
+                  "priority": "medium",
+                  "covers": ["missing, duplicate and wrong values", "data quality"]
+                },
+                {
+                  "id": "dw-transformation",
+                  "name": "Transformation",
+                  "priority": "medium",
+                  "covers": ["format changes", "aggregation", "derived values", "surrogate keys"]
+                },
+                {
+                  "id": "dw-loading",
+                  "name": "Loading",
+                  "priority": "medium",
+                  "covers": ["full and incremental load", "ETL compared with ELT", "slowly changing dimensions"]
+                },
+                {
+                  "id": "dw-data-cube",
+                  "name": "Data cube",
+                  "priority": "high",
+                  "covers": ["roll-up, drill-down, slice, dice and pivot", "ROLAP and MOLAP"]
+                },
+                {
+                  "id": "dw-data-mart",
+                  "name": "Data mart",
+                  "priority": "medium",
+                  "covers": ["dependent and independent data mart", "data mart compared with data warehouse"]
+                }
+              ]
+            },
+            {
+              "id": "networking",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Networking",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 10 }
+              ],
+              "why": "Mostly facts. Make short notes and revise them often.",
+              "topics": [
+                {
+                  "id": "net-iso-osi-stack",
+                  "name": "ISO/OSI stack",
+                  "priority": "high",
+                  "covers": ["seven layers and the job of each", "protocols and devices at each layer", "compared with TCP/IP"]
+                },
+                {
+                  "id": "net-lan-technologies",
+                  "name": "LAN technologies",
+                  "priority": "medium",
+                  "covers": ["Ethernet", "token ring", "CSMA/CD and CSMA/CA", "topologies", "VLAN"]
+                },
+                {
+                  "id": "net-ip",
+                  "name": "IP",
+                  "priority": "high",
+                  "covers": ["IPv4 classes", "subnet mask and CIDR", "private addresses", "IPv6", "NAT"]
+                },
+                {
+                  "id": "net-tcp-and-udp",
+                  "name": "TCP and UDP",
+                  "priority": "high",
+                  "covers": ["three-way handshake", "flow and congestion control", "ports", "TCP compared with UDP"]
+                },
+                {
+                  "id": "net-switches-routers-gateways",
+                  "name": "Switches, routers, gateways",
+                  "priority": "medium",
+                  "covers": ["hub, switch, bridge, router and gateway", "MAC and routing tables", "layer of each device"]
+                },
+                {
+                  "id": "net-application-protocols",
+                  "name": "Application protocols",
+                  "priority": "high",
+                  "covers": ["HTTP and HTTPS", "DNS", "SMTP, POP3 and IMAP", "FTP", "DHCP", "port numbers"]
+                },
+                {
+                  "id": "net-firewalls",
+                  "name": "Firewalls",
+                  "priority": "medium",
+                  "covers": ["packet filter, stateful and proxy firewall", "DMZ", "IDS compared with IPS"]
+                }
+              ]
+            },
+            {
+              "id": "information-and-cyber-security",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Information and cyber security",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 10 }
+              ],
+              "why": "Learn it after networking, because many attacks use network ideas.",
+              "topics": [
+                {
+                  "id": "sec-cia-triad",
+                  "name": "CIA triad",
+                  "priority": "high",
+                  "covers": ["confidentiality, integrity and availability", "which attack breaks which one"]
+                },
+                {
+                  "id": "sec-authentication",
+                  "name": "Authentication",
+                  "priority": "high",
+                  "covers": ["factors and MFA", "authentication compared with authorization", "Kerberos", "biometrics", "password storage"]
+                },
+                {
+                  "id": "sec-cyber-attacks",
+                  "name": "Cyber attacks",
+                  "priority": "high",
+                  "covers": ["phishing, malware, ransomware, DoS, man-in-the-middle, SQL injection and XSS"]
+                },
+                {
+                  "id": "sec-network-security",
+                  "name": "Network security",
+                  "priority": "high",
+                  "covers": ["symmetric and asymmetric encryption", "digital signature", "SSL/TLS", "IPsec and VPN"]
+                },
+                {
+                  "id": "sec-software-development-security",
+                  "name": "Software development security",
+                  "priority": "medium",
+                  "covers": ["secure SDLC", "OWASP Top 10", "input checks", "code review and testing"]
+                },
+                {
+                  "id": "sec-network-audit",
+                  "name": "Network audit",
+                  "priority": "medium",
+                  "covers": ["vulnerability scan", "penetration test", "log review", "steps of an audit"]
+                },
+                {
+                  "id": "sec-systems-audit",
+                  "name": "Systems audit",
+                  "priority": "medium",
+                  "covers": ["audit types and controls", "access review", "ISO 27001 basics", "audit trail"]
+                }
+              ]
+            },
+            {
+              "id": "shell-programming",
+              "section": "Phase 1 Paper 2: IT subjects",
+              "name": "Shell programming",
+              "marks": [
+                { "paper": "phase1-paper2", "marks": 5 }
+              ],
+              "why": "Only 5 marks. Try each command once on a computer.",
+              "topics": [
+                {
+                  "id": "shell-basic-unix-commands",
+                  "name": "Basic UNIX commands",
+                  "priority": "high",
+                  "covers": ["ls, cd, cp, mv, rm, cat, grep, find and chmod", "pipes and redirection"]
+                },
+                {
+                  "id": "shell-scripting-basics",
+                  "name": "Scripting basics",
+                  "priority": "medium",
+                  "covers": ["shebang", "running a script", "permissions", "echo and read"]
+                },
+                {
+                  "id": "shell-variables",
+                  "name": "Variables",
+                  "priority": "medium",
+                  "covers": ["set and use variables", "quotes", "environment variables", "$?, $$ and $!"]
+                },
+                {
+                  "id": "shell-arguments",
+                  "name": "Arguments",
+                  "priority": "medium",
+                  "covers": ["$0, $1, $#, $@ and $*", "shift"]
+                },
+                {
+                  "id": "shell-if-statement",
+                  "name": "If statement",
+                  "priority": "medium",
+                  "covers": ["if, elif, else and fi", "test and [ ]", "number, string and file tests", "case"]
+                },
+                {
+                  "id": "shell-loop",
+                  "name": "Loop",
+                  "priority": "medium",
+                  "covers": ["for, while and until", "break and continue", "reading a file line by line"]
+                },
+                {
+                  "id": "shell-return",
+                  "name": "Return",
+                  "priority": "low",
+                  "covers": ["return compared with exit", "exit status", "functions in shell"]
+                }
+              ]
+            },
+            {
+              "id": "reading-comprehension-written",
+              "section": "Phase 2 Paper 1: Descriptive English",
+              "name": "Reading comprehension (written answers)",
+              "marks": [
+                { "paper": "phase2-paper1", "marks": 40 }
+              ],
+              "why": "The largest part of the descriptive paper, and the easiest marks to improve.",
+              "topics": [
+                {
+                  "id": "rc-reading-and-marking-the-passage",
+                  "name": "Reading and marking the passage",
+                  "priority": "high",
+                  "covers": ["reading the questions first", "marking key points", "finding the main idea"]
+                },
+                {
+                  "id": "rc-answers-in-your-own-words",
+                  "name": "Answers in your own words",
+                  "priority": "high",
+                  "covers": ["answers of about 70 to 80 words", "no copied lines", "one clear point in each sentence"]
+                },
+                {
+                  "id": "rc-timed-comprehension-practice",
+                  "name": "Timed comprehension practice",
+                  "priority": "medium",
+                  "covers": ["five answers of 8 marks each in about 25 minutes", "checking grammar at the end"]
+                }
+              ]
+            },
+            {
+              "id": "precis-writing",
+              "section": "Phase 2 Paper 1: Descriptive English",
+              "name": "Precis writing",
+              "marks": [
+                { "paper": "phase2-paper1", "marks": 30 }
+              ],
+              "why": "A skill with fixed rules. Marks rise quickly after a few checked attempts.",
+              "topics": [
+                {
+                  "id": "precis-finding-the-main-ideas",
+                  "name": "Finding the main ideas",
+                  "priority": "high",
+                  "covers": ["main point of each paragraph", "leaving out examples and repeated ideas"]
+                },
+                {
+                  "id": "precis-writing-it-shorter",
+                  "name": "Writing it shorter",
+                  "priority": "high",
+                  "covers": ["about one third of the length", "140 to 160 words in recent papers", "own words", "same order and same meaning"]
+                },
+                {
+                  "id": "precis-title-and-links-between-ideas",
+                  "name": "Title and links between ideas",
+                  "priority": "medium",
+                  "covers": ["a short title", "linking words", "indirect speech", "no personal opinion"]
+                },
+                {
+                  "id": "precis-timed-precis-practice",
+                  "name": "Timed precis practice",
+                  "priority": "medium",
+                  "covers": ["one precis in about 15 minutes", "counting words", "checking grammar"]
+                }
+              ]
+            },
+            {
+              "id": "essay-writing",
+              "section": "Phase 2 Paper 1: Descriptive English",
+              "name": "Essay writing",
+              "marks": [
+                { "paper": "phase2-paper1", "marks": 30 }
+              ],
+              "why": "Use the news you read for general awareness as examples in your essays.",
+              "topics": [
+                {
+                  "id": "essay-essay-structure",
+                  "name": "Essay structure",
+                  "priority": "high",
+                  "covers": ["introduction, body and conclusion", "one idea in each paragraph", "250 to 270 words in recent papers"]
+                },
+                {
+                  "id": "essay-economy-and-financial-markets-topics",
+                  "name": "Economy and financial markets topics",
+                  "priority": "high",
+                  "covers": ["investor protection", "ESG", "digital payments", "financial inclusion", "start-ups"]
+                },
+                {
+                  "id": "essay-technology-and-society-topics",
+                  "name": "Technology and society topics",
+                  "priority": "high",
+                  "covers": ["artificial intelligence", "social media", "data privacy", "jobs and automation"]
+                },
+                {
+                  "id": "essay-policy-environment-and-governance-topics",
+                  "name": "Policy, environment and governance topics",
+                  "priority": "medium",
+                  "covers": ["climate", "infrastructure", "elections", "public health", "leadership"]
+                },
+                {
+                  "id": "essay-typing-and-timed-essay-practice",
+                  "name": "Typing and timed essay practice",
+                  "priority": "medium",
+                  "covers": ["typing on a computer keyboard", "one essay in about 20 minutes", "a short plan before writing"]
+                }
+              ]
+            },
+            {
+              "id": "object-oriented-programming",
+              "section": "Phase 2 Paper 2: Coding",
+              "name": "Object-oriented programming",
+              "marks": [
+                { "paper": "phase2-paper2", "marks": 20 }
+              ],
+              "why": "20 marks in the paper that counts most. You already know functions from Phase 1, so start with this.",
+              "topics": [
+                {
+                  "id": "oop-class-and-object",
+                  "name": "Class and object",
+                  "priority": "high",
+                  "covers": ["members and methods", "access modifiers", "static members", "this keyword", "objects in memory"]
+                },
+                {
+                  "id": "oop-constructors",
+                  "name": "Constructors",
+                  "priority": "high",
+                  "covers": ["default, parameterised and copy constructors", "constructor overloading", "order of constructor calls", "destructors"]
+                },
+                {
+                  "id": "oop-encapsulation",
+                  "name": "Encapsulation",
+                  "priority": "high",
+                  "covers": ["data hiding", "getters and setters", "private, protected and public"]
+                },
+                {
+                  "id": "oop-abstraction",
+                  "name": "Abstraction",
+                  "priority": "high",
+                  "covers": ["abstract classes", "interfaces", "abstract class compared with interface"]
+                },
+                {
+                  "id": "oop-inheritance",
+                  "name": "Inheritance",
+                  "priority": "high",
+                  "covers": ["single, multilevel, multiple, hierarchical and hybrid", "super keyword", "method overriding", "diamond problem"]
+                },
+                {
+                  "id": "oop-polymorphism",
+                  "name": "Polymorphism",
+                  "priority": "high",
+                  "covers": ["overloading and overriding", "compile-time and run-time polymorphism", "virtual functions", "output questions"]
+                }
+              ]
+            },
+            {
+              "id": "data-structures",
+              "section": "Phase 2 Paper 2: Coding",
+              "name": "Data structures",
+              "marks": [
+                { "paper": "phase2-paper2", "marks": 40 }
+              ],
+              "why": "The largest single subject of the coding paper: 40 of its 100 marks.",
+              "topics": [
+                {
+                  "id": "ds-array",
+                  "name": "Array",
+                  "priority": "high",
+                  "covers": ["index and address calculation", "insert and delete", "two pointers", "sliding window", "prefix sums"]
+                },
+                {
+                  "id": "ds-matrix",
+                  "name": "Matrix",
+                  "priority": "medium",
+                  "covers": ["row-major and column-major order", "traversal, transpose and rotation", "matrix multiplication", "sparse matrix"]
+                },
+                {
+                  "id": "ds-linked-list",
+                  "name": "Linked list",
+                  "priority": "high",
+                  "covers": ["singly, doubly and circular lists", "insert, delete and reverse", "finding a loop", "finding the middle"]
+                },
+                {
+                  "id": "ds-stack",
+                  "name": "Stack",
+                  "priority": "high",
+                  "covers": ["push, pop and peek", "infix, prefix and postfix", "balanced brackets", "stack using queues"]
+                },
+                {
+                  "id": "ds-queue",
+                  "name": "Queue",
+                  "priority": "high",
+                  "covers": ["simple, circular, priority and double-ended queue", "queue using stacks", "uses in BFS and scheduling"]
+                },
+                {
+                  "id": "ds-hashing",
+                  "name": "Hashing",
+                  "priority": "high",
+                  "covers": ["hash functions", "collisions", "chaining", "linear and quadratic probing", "double hashing", "load factor"]
+                },
+                {
+                  "id": "ds-binary-tree",
+                  "name": "Binary tree",
+                  "priority": "high",
+                  "covers": ["types of binary trees", "inorder, preorder, postorder and level order", "height and number of nodes", "building a tree from traversals"]
+                },
+                {
+                  "id": "ds-binary-search-tree",
+                  "name": "Binary search tree",
+                  "priority": "high",
+                  "covers": ["search, insert and delete", "inorder gives sorted order", "successor and predecessor", "balanced trees (AVL)"]
+                },
+                {
+                  "id": "ds-heap",
+                  "name": "Heap",
+                  "priority": "high",
+                  "covers": ["min heap and max heap", "heapify", "insert and delete", "building a heap", "heap sort", "priority queue"]
+                },
+                {
+                  "id": "ds-indexing",
+                  "name": "Indexing",
+                  "priority": "medium",
+                  "covers": ["why an index helps", "dense and sparse index", "B tree and B+ tree basics"]
+                },
+                {
+                  "id": "ds-json-objects",
+                  "name": "JSON objects",
+                  "priority": "low",
+                  "covers": ["objects, arrays and data types", "nested JSON", "reading and changing values", "parse and stringify"]
+                }
+              ]
+            },
+            {
+              "id": "string-manipulation",
+              "section": "Phase 2 Paper 2: Coding",
+              "name": "String manipulation",
+              "marks": [
+                { "paper": "phase2-paper2", "marks": 10 }
+              ],
+              "why": "A short step that uses what you learned about arrays. After it, revise algorithms: they have 30 marks in this paper too.",
+              "topics": [
+                {
+                  "id": "str-length",
+                  "name": "Length",
+                  "priority": "medium",
+                  "covers": ["length in C, C++, Java and Python", "null character", "string and char array"]
+                },
+                {
+                  "id": "str-substring",
+                  "name": "Substring",
+                  "priority": "high",
+                  "covers": ["start and end index rules", "all substrings", "longest substring questions", "subsequence compared with substring"]
+                },
+                {
+                  "id": "str-search",
+                  "name": "Search",
+                  "priority": "medium",
+                  "covers": ["find, indexOf and contains", "first and last position", "counting matches"]
+                },
+                {
+                  "id": "str-regex",
+                  "name": "Regex",
+                  "priority": "medium",
+                  "covers": ["character classes", "quantifiers", "anchors", "groups", "matching email, phone or date"]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "general",
+          "name": "General",
+          "status": "soon",
+          "steps": []
+        },
+        {
+          "id": "legal",
+          "name": "Legal",
+          "status": "soon",
+          "steps": []
+        },
+        {
+          "id": "research",
+          "name": "Research",
+          "status": "soon",
+          "steps": []
+        },
+        {
+          "id": "official-language",
+          "name": "Official Language",
+          "status": "soon",
+          "steps": []
+        },
+        {
+          "id": "engineering",
+          "name": "Engineering",
+          "status": "soon",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": "rbi-grade-b",
+      "name": "RBI Grade B",
+      "about": "Reserve Bank of India",
+      "status": "soon",
+      "streams": []
+    },
+    {
+      "id": "nabard-grade-a",
+      "name": "NABARD Grade A",
+      "about": "National Bank for Agriculture and Rural Development",
+      "status": "soon",
+      "streams": []
+    },
+    {
+      "id": "upsc",
+      "name": "UPSC",
+      "about": "Union Public Service Commission",
+      "status": "soon",
+      "streams": []
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "PrepTogether",
+    "slug": "preptogether",
+    "scheme": "preptogether",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": { "bundleIdentifier": "com.preptogether.app", "supportsTablet": true },
+    "android": {
+      "package": "com.preptogether.app",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "backgroundColor": "#FFFFFF" }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-splash-screen", { "image": "./assets/icon-front.png", "backgroundColor": "#EDF1F8", "imageWidth": 200 }],
+      "@react-native-community/datetimepicker"
+    ]
+  }
+}
