@@ -24,11 +24,11 @@ export function SignIn({ isNew = false }) {
   if (hasInvite) {
     lead = isNew
       ? 'Your friend invited you to study together. Make an account first, then you will see the invite.'
-      : 'Sign in first, then you will see the invite from your friend.';
+      : 'Log in first, then you will see the invite from your friend.';
   }
 
   return (
-    <Page title={isNew ? 'Create your account' : 'Sign in'} lead={lead} className="page--narrow">
+    <Page title={isNew ? 'Create your account' : 'Log in'} lead={lead} back={{ to: { pathname: '/welcome', search }, label: 'Back' }} className="page--narrow">
       <form
         className="card form"
         onSubmit={(event) => {
@@ -47,7 +47,7 @@ export function SignIn({ isNew = false }) {
           )}
         </Field>
         {isNew && (
-          <Field label="Email" hint="You can sign in with it. Your study partner does not see it.">
+          <Field label="Email" hint="You can log in with it. Your study partner does not see it.">
             {(props) => <input {...props} name="email" type="email" autoComplete="email" maxLength={254} required />}
           </Field>
         )}
@@ -68,11 +68,11 @@ export function SignIn({ isNew = false }) {
           Show password
         </label>
         <ErrorText>{error}</ErrorText>
-        <Button type="submit" isBusy={isBusy}>{isNew ? 'Create account' : 'Sign in'}</Button>
+        <Button type="submit" isBusy={isBusy}>{isNew ? 'Register' : 'Log in'}</Button>
       </form>
       <p className="switch-form">
         {isNew ? 'Do you already have an account?' : 'Are you new here?'}{' '}
-        <Link to={{ pathname: isNew ? '/signin' : '/signup', search }}>{isNew ? 'Sign in' : 'Create an account'}</Link>
+        <Link to={{ pathname: isNew ? '/signin' : '/signup', search }}>{isNew ? 'Log in' : 'Register'}</Link>
       </p>
     </Page>
   );

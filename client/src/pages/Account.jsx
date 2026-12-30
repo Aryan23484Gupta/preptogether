@@ -8,7 +8,7 @@ import { useSubmit } from '../components/useSubmit.js';
 import { useStudy } from '../context/StudyContext.jsx';
 
 export function Account() {
-  const { user } = useStudy();
+  const { user, stream, openGuide } = useStudy();
   return (
     <Page title="Account" className="page--narrow">
       <Card>
@@ -17,6 +17,7 @@ export function Account() {
           <div><dt>Username</dt><dd>{user.username}</dd></div>
           <div><dt>Email</dt><dd>{user.email ?? 'Not added yet'}</dd></div>
         </dl>
+        {stream && <Button kind="quiet" onClick={openGuide}>Show the guide again</Button>}
       </Card>
       <EmailForm />
       <PasswordForm />
@@ -65,7 +66,7 @@ function EmailForm() {
   return (
     <AccountForm
       title={user.email ? 'Change your email' : 'Add your email'}
-      lead="You can sign in with your username or your email. Your study partner does not see your email."
+      lead="You can log in with your username or your email. Your study partner does not see your email."
       action={({ email, password }) => changeEmail(email, password)}
       saveLabel="Save email"
     >
@@ -83,7 +84,7 @@ function PasswordForm() {
   return (
     <AccountForm
       title="Change your password"
-      lead="You stay signed in here. Your other devices are signed out."
+      lead="You stay logged in here. Your other devices are logged out."
       action={async ({ password, newPassword }) => {
         await changePassword(password, newPassword);
         setIsShown(false);

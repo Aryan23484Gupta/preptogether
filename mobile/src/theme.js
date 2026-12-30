@@ -25,3 +25,6 @@ export const fonts = {
 
 export const whoColor = { me: colors.me, partner: colors.partner, nobody: '#C3C9DB' };
 export const whoTint = { me: colors.meTint, partner: colors.partnerTint };
+
+// A soft shadow under cards.
+export const shadow = { boxShadow: '0 1px 2px rgba(25,29,58,0.06), 0 6px 20px rgba(25,29,58,0.07)' };

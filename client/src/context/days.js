@@ -33,3 +33,9 @@ export function weekOf(day) {
     return { day: toDay(d), name: d.toLocaleDateString('en-IN', { weekday: 'long' }) };
   });
 }
+
+export function greeting(hour = new Date().getHours()) {
+  if (hour < 4) return 'Hello';
+  if (hour < 12) return 'Good morning';
+  return hour < 17 ? 'Good afternoon' : 'Good evening';
+}

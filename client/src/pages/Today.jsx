@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { AnswerSheet } from '../components/AnswerSheet.jsx';
 import { Button, ButtonLink } from '../components/Button.jsx';
 import { Card } from '../components/Card.jsx';
+import { DayOverview } from '../components/DayOverview.jsx';
 import { MarkRow } from '../components/MarkRow.jsx';
 import { Page } from '../components/Page.jsx';
 import { Priority } from '../components/Priority.jsx';
@@ -10,20 +11,30 @@ import { Revision } from '../components/Revision.jsx';
 import { Score } from '../components/Score.jsx';
 import { StudyPlan } from '../components/StudyPlan.jsx';
 import { Tabs } from '../components/Tabs.jsx';
-import { formatDay } from '../context/days.js';
+import { formatDay, greeting } from '../context/days.js';
 import { allTopics, countDone, marksText, nextTopic } from '../context/progress.js';
 import { useStudy } from '../context/StudyContext.jsx';
 
 export function Today() {
-  const { day, stream, me, partner, weeklyGoal, toggleDaily } = useStudy();
+  const { day, user, stream, me, partner, weeklyGoal, toggleDaily } = useStudy();
   const topics = allTopics(stream);
 
   return (
-    <Page title="Today" lead={`${formatDay(day)}.${streakText(me, day)}`} className="page--today">
-      <NextTopic />
-      <Revision />
-      <StudyPlan />
-
+    <Page title="Today" lead={`${greeting()}, ${user.name}. ${formatDay(day)}.`} className="page--today">
+      <DayOverview />
+      <div className="today__main">
+        <NextTopic />
+        <Revision />
+        <Card title="Daily practice" aside={<span className="muted">{me.daily.size} of {stream.dailyPractice.length}</span>} className="card--daily">
+          <p className="muted">This list starts empty every day.</p>
+          <ul className="marks">
+            {stream.dailyPractice.map((item) => (
+              <MarkRow key={item.id} name={item.name} isDone={me.daily.has(item.id)} onToggle={() => toggleDaily(item)} />
+            ))}
+          </ul>
+        </Card>
+        <StudyPlan />
+      </div>
       <Card title="Progress" className="card--sheet">
         <div className="scores">
           <Score who="me" name="You" count={countDone(topics, me.done)} total={topics.length} />
@@ -44,24 +55,8 @@ export function Today() {
         )}
         <AnswerSheet steps={stream.steps} mine={me.done} partner={partner} />
       </Card>
-
-      <Card title="Daily practice" aside={<span className="muted">{me.daily.size} of {stream.dailyPractice.length}</span>} className="card--daily">
-        <p className="muted">This list starts empty every day.</p>
-        <ul className="marks">
-          {stream.dailyPractice.map((item) => (
-            <MarkRow key={item.id} name={item.name} isDone={me.daily.has(item.id)} onToggle={() => toggleDaily(item)} />
-          ))}
-        </ul>
-      </Card>
     </Page>
   );
-}
-
-function streakText(me, day) {
-  if (me.streak < 2) return '';
-  return me.studyDays.has(day)
-    ? ` You studied ${me.streak} days in a row.`
-    : ` Study today to keep your streak of ${me.streak} days.`;
 }
 
 // The next topic of the whole study order, or of one paper that the student picks.
@@ -89,7 +84,7 @@ function NextTopic() {
           </p>
           {next.covers && <ul className="next__covers">{next.covers.map((item) => <li key={item}>{item}</li>)}</ul>}
           <div className="actions">
-            <Button kind="light" onClick={() => toggleTopic(next)}>Mark as done</Button>
+            <Button kind="light" onClick={() => toggleTopic(next, { canUndo: true })}>Mark as done</Button>
             <ButtonLink kind="outline-light" to={`/path/${next.step.id}`}>Open step {next.stepNumber}</ButtonLink>
           </div>
         </div>

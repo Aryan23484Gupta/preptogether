@@ -211,20 +211,21 @@ Change `SITE_NAME` in `client/site.config.js`, then build the client again.
 
 ## 8. The API
 
-The website and the Android app use the same API. After sign up or sign in, the answer holds a `token`.
-Send it with every request: `Authorization: Bearer <token>`. A sign-in lasts 90 days.
+The website and the Android app use the same API. After register or login, the answer holds a `token`.
+Send it with every request: `Authorization: Bearer <token>`. A login lasts 90 days.
 
 `day` is the student's own calendar date, for example `2026-12-30`.
 
 | Request | What it does | Send |
 | --- | --- | --- |
 | `POST /api/auth/signup` | New account | `{ name, username, email, password }` |
-| `POST /api/auth/login` | Sign in. `username` can hold the username or the email | `{ username, password }` |
-| `POST /api/auth/logout` | End this sign-in | |
+| `POST /api/auth/login` | Log in. `username` can hold the username or the email | `{ username, password }` |
+| `POST /api/auth/logout` | Log out on this device | |
 | `GET /api/exams` | All exam content | |
 | `PUT /api/me/exam` | Choose exam | `{ examId, streamId }` |
 | `PUT /api/me/email` | Add or change my email | `{ email, password }` |
-| `PUT /api/me/password` | Change my password and sign out my other devices | `{ password, newPassword }` |
+| `PUT /api/me/password` | Change my password and log out my other devices | `{ password, newPassword }` |
+| `PUT /api/me/guide` | The guide for new students is finished or skipped | |
 | `POST /api/me/delete` | Delete my account and all my data | `{ password }` |
 | `GET /api/state?day=...` | My progress, my partner's progress, my open invite | |
 | `PUT /api/progress/:topicId` | Mark a topic done | `{ day }` |
@@ -254,7 +255,7 @@ Errors look like this: `{ "error": { "code": "bad_code", "message": "..." } }`
 - **Weekly goal:** each partner finishes this many topics from Monday to Sunday. Revisions do not count.
 - Partners see each other's name, finished topics, study days, streak and topics per week. They do not
   see difficult topics, revisions, the study plan or the email.
-- Students can sign in with a username or an email. The site does not send emails yet, so it does not check
+- Students can log in with a username or an email. The site does not send emails yet, so it does not check
   that an email really belongs to the student, and there is no "forgot password".
 - A deleted account cannot come back. The partner keeps their own progress and goes on alone.
 - Accounts from the first version have no email. Those students can add one on the **Account** page.

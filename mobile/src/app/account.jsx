@@ -1,7 +1,8 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { Button } from '../components/Button.jsx';
-import { Card } from '../components/Card.jsx';
+import { Card, Row } from '../components/Card.jsx';
 import { ConfirmDialog } from '../components/ConfirmDialog.jsx';
 import { Check, ErrorText, Field, PasswordField } from '../components/Field.jsx';
 import { Page } from '../components/Page.jsx';
@@ -10,7 +11,7 @@ import { useSubmit } from '../components/useSubmit.js';
 import { useStudy } from '../context/StudyContext.jsx';
 
 export default function Account() {
-  const { user, signOut } = useStudy();
+  const { user, stream, openGuide, signOut } = useStudy();
   const facts = [['Name', user.name], ['Username', user.username], ['Email', user.email ?? 'Not added yet']];
   return (
     <Page title="Account" hasBack>
@@ -21,7 +22,20 @@ export default function Account() {
             <T kind="bold">{value}</T>
           </View>
         ))}
-        <Button kind="quiet" onPress={signOut}>Sign out</Button>
+        <Row>
+          {stream && (
+            <Button
+              kind="quiet"
+              onPress={() => {
+                router.dismissTo('/');
+                openGuide();
+              }}
+            >
+              Show the guide again
+            </Button>
+          )}
+          <Button kind="quiet" onPress={signOut}>Log out</Button>
+        </Row>
       </Card>
       <EmailForm />
       <PasswordForm />
@@ -41,7 +55,7 @@ function EmailForm() {
   });
   return (
     <Card title={user.email ? 'Change your email' : 'Add your email'}>
-      <T kind="muted">You can sign in with your username or your email. Your study partner does not see your email.</T>
+      <T kind="muted">You can log in with your username or your email. Your study partner does not see your email.</T>
       <Field
         label={user.email ? 'New email' : 'Email'}
         value={email}
@@ -71,7 +85,7 @@ function PasswordForm() {
   });
   return (
     <Card title="Change your password">
-      <T kind="muted">You stay signed in here. Your other devices are signed out.</T>
+      <T kind="muted">You stay logged in here. Your other devices are logged out.</T>
       <PasswordField label="Old password" value={oldPassword} onChangeText={setOldPassword} />
       <PasswordField label="New password" hint="At least 8 characters." isNew isShown={isShown} value={newPassword} onChangeText={setNewPassword} />
       <Check label="Show new password" isOn={isShown} onChange={setIsShown} />

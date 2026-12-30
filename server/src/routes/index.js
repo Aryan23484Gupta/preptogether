@@ -5,6 +5,7 @@ import {
   deleteAccount,
   findAccount,
   findMyAccount,
+  finishGuide,
   login,
   logout,
   signup,
@@ -45,6 +46,7 @@ export function createRoutes() {
   router.put('/me/password', requireSignIn, requireBody, findMyAccount, limits.wrongPassword, changePassword);
   // POST, because some networks drop the body of a DELETE request, and the password is in it.
   router.post('/me/delete', requireSignIn, requireBody, findMyAccount, limits.wrongPassword, deleteAccount);
+  router.put('/me/guide', requireSignIn, finishGuide);
   router.put('/me/plan', requireSignIn, requireExam, requireBody, savePlan);
   router.delete('/me/plan', requireSignIn, deletePlan);
   router.put('/goal', requireSignIn, requireBody, saveGoal);

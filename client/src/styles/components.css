@@ -37,8 +37,8 @@ main { display: block; }
   transition: background-color 160ms, color 160ms;
 }
 .menu__item:focus-visible { outline-offset: -3px; }
-.menu__item svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-.menu__item svg .solid { fill: currentColor; stroke: none; }
+.menu-icon { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-icon .solid { fill: currentColor; stroke: none; }
 .menu__item:hover { background: var(--page); }
 .menu__item.active { background: var(--me-tint); color: var(--me); font-weight: 600; }
 
@@ -217,10 +217,31 @@ input:not([type='checkbox']):focus { outline: 3px solid var(--me); outline-offse
   border-radius: 16px; background: var(--ink); color: #fff; pointer-events: auto;
 }
 .notice--error { background: #8c0f24; }
-.notice button { min-width: 64px; min-height: 44px; border: 0; border-radius: 12px; background: rgb(255 255 255 / 0.16); color: #fff; font-weight: 600; }
+.notice p { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.notice button { flex: none; min-width: 64px; min-height: 44px; border: 0; border-radius: 12px; background: rgb(255 255 255 / 0.16); color: #fff; font-weight: 600; }
 .notice button:focus-visible { outline-color: #fff; }
 @media (min-width: 860px) { .notice-area { bottom: 24px; } }
 
 .dialog { width: min(440px, calc(100vw - 32px)); padding: 24px 20px; border: 0; border-radius: 20px; color: var(--ink); }
 .dialog__form { display: grid; gap: var(--gap); }
 .dialog::backdrop { background: rgb(25 29 58 / 0.55); }
+
+/* The guide: a card beside the tab that it explains */
+.guide { --edge: 12px; position: fixed; inset: auto var(--edge) calc(92px + env(safe-area-inset-bottom)); width: auto; max-width: none; margin: 0; overflow: visible; animation: open 240ms ease-out; }
+.guide[open] { display: grid; gap: 14px; }
+.guide::backdrop { background: linear-gradient(rgb(25 29 58 / 0.6) calc(100% - 84px - env(safe-area-inset-bottom)), rgb(25 29 58 / 0.12) 0); }
+.guide::after {
+  content: ''; position: absolute; bottom: -9px; left: calc((var(--tab) + 0.5) * 25%); width: 20px; height: 20px; margin-left: -10px;
+  background: var(--card); transform: rotate(45deg); transition: left 240ms ease-out; border-radius: 3px;
+}
+.guide__head { display: flex; align-items: center; gap: 12px; }
+.guide__head h2 { flex: 1; }
+.guide__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--me-tint); color: var(--me); }
+.guide__actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.guide__actions .button--link { margin-right: auto; }
+@media (max-width: 379px) { .guide__actions .button { padding-inline: 14px; } .guide__actions .button--link { padding-inline: 0; } }
+@media (min-width: 860px) {
+  .guide { inset: 76px max(24px, calc(50% - 516px)) auto auto; width: 420px; }
+  .guide::after { display: none; }
+  .guide::backdrop { background: linear-gradient(rgb(25 29 58 / 0.12) 57px, rgb(25 29 58 / 0.6) 0); }
+}

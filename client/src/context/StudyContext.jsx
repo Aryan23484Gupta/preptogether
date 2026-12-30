@@ -5,7 +5,7 @@ import { plural } from './progress.js';
 
 const REFRESH_MS = 10000; // a partner's progress is at most this old while the page is open
 const TOKEN_KEY = 'study-partner-token';
-const KNOWN_KEY = 'study-partner-has-account'; // this browser signed in before, so show "Sign in" first
+const KNOWN_KEY = 'study-partner-has-account'; // this browser signed in before, so show "Log in" first
 
 // What a student can tap. `lists` are the parts of `me` in the server's answer that hold the
 // tapped ids. A tap that is `dated` belongs to one day.
@@ -29,6 +29,7 @@ export function StudyProvider({ children }) {
   const [day, setDay] = useState(today);
   const [isOnline, setIsOnline] = useState(true);
   const [notice, setNotice] = useState(null);
+  const [guide, setGuide] = useState(null); // 'open' or 'closed' by the student, null: the server decides
 
   // The same values for code that runs after a wait.
   const tokenRef = useRef(token);
@@ -43,7 +44,7 @@ export function StudyProvider({ children }) {
     setSavedState(next);
   }, []);
 
-  const tell = useCallback((text, kind = 'info') => setNotice({ text, kind, id: Math.random() }), []);
+  const tell = useCallback((text, kind = 'info', undo = null) => setNotice({ text, kind, undo, id: Math.random() }), []);
   const clearNotice = useCallback(() => setNotice(null), []);
 
   const setToken = useCallback(
@@ -57,6 +58,7 @@ export function StudyProvider({ children }) {
       tokenRef.current = next;
       running.current.clear();
       setTaps({});
+      setGuide(null);
       setSaved(null);
       setTokenState(next);
     },
@@ -69,7 +71,7 @@ export function StudyProvider({ children }) {
       if (error.status !== 401) return false;
       if (usedToken === tokenRef.current) {
         setToken(null);
-        tell('Please sign in again.', 'error');
+        tell('Please log in again.', 'error');
       }
       return true;
     },
@@ -234,12 +236,12 @@ export function StudyProvider({ children }) {
         call(async (t) => {
           const { user } = await api.changeEmail(t, email, password);
           setSaved({ ...savedRef.current, user });
-          tell('Your email is saved. You can now sign in with it.');
+          tell('Your email is saved. You can now log in with it.');
         }),
       changePassword: (password, newPassword) =>
         call(async (t) => {
           await api.changePassword(t, password, newPassword);
-          tell('Your password is changed. Other devices are signed out.');
+          tell('Your password is changed. Other devices are logged out.');
         }),
       deleteAccount: (password) =>
         call(async (t) => {
@@ -248,6 +250,11 @@ export function StudyProvider({ children }) {
           localStorage.removeItem(KNOWN_KEY);
           tell('Your account is deleted.');
         }),
+      openGuide: () => setGuide('open'),
+      closeGuide: () => {
+        setGuide('closed');
+        api.finishGuide(tokenRef.current).catch(() => {}); // if this fails, the guide shows again next time
+      },
       createInvite: () =>
         call(async (t) => {
           changeCount.current += 1;
@@ -305,6 +312,7 @@ export function StudyProvider({ children }) {
       invite: saved.invite,
       plan: saved.plan,
       weeklyGoal: saved.weeklyGoal,
+      isGuideOpen: Boolean(stream) && (guide ? guide === 'open' : saved.user.showGuide === true),
       me: {
         done,
         daily,
@@ -322,11 +330,15 @@ export function StudyProvider({ children }) {
         done: new Set(partner.doneTopics),
         studyDays: new Set(partner.studyDays),
       },
-      toggleTopic: (topic) => {
+      // `canUndo` is for a topic that leaves the screen when it is done.
+      toggleTopic: (topic, { canUndo = false } = {}) => {
         const isDone = done.has(topic.id);
+        const undo = () => setMark('topic', topic, false);
         const step = stream.steps.find((s) => s.topics.some((t) => t.id === topic.id));
         if (!isDone && step.topics.every((t) => t.id === topic.id || done.has(t.id))) {
-          tell(`Step complete: ${step.name}. Well done!`);
+          tell(`Step complete: ${step.name}. Well done!`, 'info', canUndo ? undo : null);
+        } else if (!isDone && canUndo) {
+          tell(`“${topic.name}” is done.`, 'info', undo);
         }
         return setMark('topic', topic, !isDone);
       },
@@ -334,7 +346,7 @@ export function StudyProvider({ children }) {
       toggleDifficult: (topic) => setMark('difficult', topic, !difficult.has(topic.id)),
       toggleDaily: (item) => setMark('daily', item, !daily.has(item.id)),
     };
-  }, [actions, clearNotice, day, exams, isOnline, notice, refresh, saved, setMark, taps, tell, token]);
+  }, [actions, clearNotice, day, exams, guide, isOnline, notice, refresh, saved, setMark, taps, tell, token]);
 
   return <StudyContext.Provider value={value}>{children}</StudyContext.Provider>;
 }

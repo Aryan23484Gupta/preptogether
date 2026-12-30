@@ -6,5 +6,6 @@ export function publicUser(user) {
     email: user.email ?? null,
     examId: user.examId,
     streamId: user.streamId,
+    showGuide: user.showGuide === true,
   };
 }

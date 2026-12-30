@@ -22,7 +22,34 @@
 .choice[aria-pressed='true'] .choice__go { background: none; color: var(--me); padding-inline: 0; }
 .choice--soon .choice__name { color: var(--soft-ink); font-weight: 400; }
 
+/* Welcome */
+.page--welcome { gap: 24px; max-width: 1000px; }
+.page--welcome .page__head { gap: 12px; }
+.page--welcome h1 { font-size: clamp(2.375rem, 1.6rem + 4vw, 4rem); line-height: 1.05; }
+.page--welcome .lead { max-width: 34ch; font-size: 1.1875rem; }
+.welcome__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; }
+.welcome__actions .button { min-height: 56px; border-radius: 28px; font-size: 1.125rem; }
+.welcome__sheet { position: relative; display: grid; gap: 12px; justify-self: center; width: min(100%, 440px); padding: 20px 26px 24px; border-radius: 24px; background: var(--card); box-shadow: var(--shadow); }
+.welcome__names, .welcome__row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.welcome__names { font-weight: 600; }
+.welcome__row { position: relative; }
+.welcome__row::before, .welcome__row::after { content: ''; position: absolute; top: 50%; width: 9px; height: 5px; margin-top: -2.5px; background: var(--ink); }
+.welcome__row::before { left: -26px; }
+.welcome__row::after { right: -26px; }
+.welcome__row .bubble-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.welcome__bubble { display: grid; }
+.welcome__bubble > .bubble { --size: 100%; grid-area: 1 / 1; height: auto; aspect-ratio: 1; }
+.welcome__bubble > .is-filled { animation: fill 260ms ease-out var(--wait) backwards; }
+@keyframes fill { from { transform: scale(0); } }
+
 /* Today */
+.overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.overview li { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 14px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+.overview strong { font: 750 1.875rem/1 var(--heading); color: var(--me); font-variant-numeric: tabular-nums; }
+.overview small { font-size: 0.6em; font-weight: 650; }
+.overview span { color: var(--soft-ink); font-size: 0.9375rem; line-height: 1.25; }
+.today__main { display: grid; align-content: start; gap: var(--gap); min-width: 0; }
+.today__main > * { min-width: 0; }
 .next {
   position: relative; display: grid; align-content: start; gap: 18px; padding: 18px var(--gap) 22px;
   border-radius: 24px; color: #fff;
@@ -56,6 +83,10 @@
 .found { font-weight: 600; }
 .empty { display: grid; justify-items: center; gap: 14px; padding: 40px 0; text-align: center; }
 .path-section { display: grid; gap: 10px; }
+.path-section__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 12px; }
+@media (max-width: 479px) { .path-section__head { grid-template-columns: 1fr; } }
+.bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #cdd6f2; overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 4px; background: var(--me); transition: width 400ms ease-out; }
 .path-section + .path-section { margin-top: 12px; }
 .steps { display: grid; gap: 12px; }
 .step-card { scroll-margin-top: 76px; min-width: 0; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
@@ -149,9 +180,12 @@
   .sheet .bubble-row { gap: 4px; }
   .sheet__row { min-height: 30px; grid-template-columns: 1fr 44px 1fr; }
 
-  .page--today { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto auto 1fr; }
-  .page--today .page__head { grid-column: 1 / -1; }
-  .page--today .card--sheet { grid-area: 2 / 1 / span 5; align-self: start; }
+  .page--welcome { grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr; align-items: start; gap: 28px 64px; padding-top: 88px; }
+  .page--welcome .welcome__sheet { grid-area: 1 / 2 / span 2; }
+  .page--today { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+  .page--today > :is(.page__head, .overview) { grid-column: 1 / -1; }
+  .overview { gap: var(--gap); }
+  .overview li { padding: 18px 24px; }
   .next .chips { flex-wrap: wrap; }
   .next { padding: 22px 24px 26px; }
 

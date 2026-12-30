@@ -24,7 +24,7 @@ export async function requireSignIn(req, res, next) {
   const session =
     token && (await Session.findOne({ tokenHash: hashToken(token), expiresAt: { $gt: new Date() } }));
   const user = session && (await User.findById(session.userId));
-  if (!user) throw new ApiError(401, 'signed_out', 'Please sign in again.');
+  if (!user) throw new ApiError(401, 'signed_out', 'Please log in again.');
 
   req.session = session;
   req.user = user;

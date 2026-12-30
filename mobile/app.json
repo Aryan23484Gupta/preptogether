@@ -3,20 +3,64 @@
     "name": "PrepTogether",
     "slug": "preptogether",
     "scheme": "preptogether",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon.png",
-    "ios": { "bundleIdentifier": "com.preptogether.app", "supportsTablet": true },
+    "ios": {
+      "bundleIdentifier": "com.preptogether.app",
+      "supportsTablet": true
+    },
     "android": {
       "package": "com.preptogether.app",
-      "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "monochromeImage": "./assets/icon-mono.png", "backgroundColor": "#191D3A" }
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-front.png",
+        "monochromeImage": "./assets/icon-mono.png",
+        "backgroundColor": "#191D3A"
+      },
+      "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      ["expo-splash-screen", { "image": "./assets/icon-front.png", "backgroundColor": "#191D3A", "imageWidth": 200 }],
-      "@react-native-community/datetimepicker"
-    ]
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon-front.png",
+          "backgroundColor": "#191D3A",
+          "imageWidth": 200
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "useLegacyPackaging": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "apiUrl": "https://preptogether.onrender.com",
+      "eas": {
+        "projectId": "0c4ed0b7-a7da-487f-a884-ae5bc14f738f"
+      }
+    },
+    "owner": "aryan76626gupta",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/0c4ed0b7-a7da-487f-a884-ae5bc14f738f",
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
+    }
   }
 }

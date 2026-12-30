@@ -14,7 +14,7 @@ const login = (body) => server.call('POST', '/api/auth/login', { body });
 test('sign up saves a hashed password and a hashed token', async () => {
   const { status, body, raw } = await signup({ name: '  Asha   Rao ', username: 'Asha.Rao', email: ' Asha@Example.com ', password: 'my secret 1' });
   assert.equal(status, 201);
-  assert.deepEqual(body.user, { name: 'Asha Rao', username: 'asha.rao', email: 'asha@example.com', examId: null, streamId: null });
+  assert.deepEqual(body.user, { name: 'Asha Rao', username: 'asha.rao', email: 'asha@example.com', examId: null, streamId: null, showGuide: true });
   assert.doesNotMatch(raw, /passwordHash|tokenHash/);
 
   const user = await User.findOne({ username: 'asha.rao' }).select('+passwordHash');
@@ -250,4 +250,16 @@ test('guessing the password on the Account page is limited too', async () => {
   }
   assert.equal((await student.send('POST', '/api/me/delete', { password: student.password })).status, 429);
   assert.ok((await student.state()).user);
+});
+
+test('the guide is for new accounts, until it is finished or skipped', async () => {
+  const { body } = await server.call('POST', '/api/auth/signup', {
+    body: { name: 'Guide Reader', username: 'guide.reader', email: 'guide@example.com', password: 'longpassword' },
+  });
+  const { token } = body;
+  const shown = async () => (await server.call('GET', `/api/state?day=${new Date().toISOString().slice(0, 10)}`, { token })).body.user.showGuide;
+  assert.equal(await shown(), true);
+  assert.equal((await server.call('PUT', '/api/me/guide', { token })).status, 204);
+  assert.equal(await shown(), false);
+  assert.equal((await server.call('PUT', '/api/me/guide')).status, 401);
 });

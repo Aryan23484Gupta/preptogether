@@ -29,7 +29,7 @@ export function Layout({ children }) {
                   </>
                 ) : 'Account'}
               </Link>
-              <button type="button" className="text-button" onClick={signOut}>Sign out</button>
+              <button type="button" className="text-button" onClick={signOut}>Log out</button>
             </div>
           )}
         </div>

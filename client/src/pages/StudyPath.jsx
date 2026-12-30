@@ -110,7 +110,7 @@ export function StudyPath() {
       )}
       {sections.map((section) => (
         <section key={section ?? 'paper'} className="path-section">
-          {section && <h2>{section}</h2>}
+          {section && <SectionHead name={section} />}
           <ol className="steps">
             {steps
               .filter(({ step }) => !section || step.section === section)
@@ -129,5 +129,19 @@ export function StudyPath() {
         </section>
       ))}
     </Page>
+  );
+}
+
+// The name of a paper and how much of it is done, also while a search or filter is on.
+function SectionHead({ name }) {
+  const { stream, me } = useStudy();
+  const topics = stream.steps.filter((step) => step.section === name).flatMap((step) => step.topics);
+  const count = countDone(topics, me.done);
+  return (
+    <header className="path-section__head">
+      <h2>{name}</h2>
+      <span className="muted">{count} of {topics.length} topics done</span>
+      <span className="bar" aria-hidden="true"><span style={{ width: `${(count / topics.length) * 100}%` }} /></span>
+    </header>
   );
 }

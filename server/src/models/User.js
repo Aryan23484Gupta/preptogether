@@ -14,6 +14,8 @@ const userSchema = new mongoose.Schema({
     type: new mongoose.Schema({ startDay: String, targetDay: String, startDone: Number }, { _id: false }),
     default: null,
   },
+  // True for a new account, until the student finishes or skips the guide.
+  showGuide: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });
 

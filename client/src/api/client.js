@@ -63,6 +63,7 @@ export const api = {
   changeEmail: (token, email, password) => request('PUT', '/me/email', { token, body: { email, password } }),
   changePassword: (token, password, newPassword) =>
     request('PUT', '/me/password', { token, body: { password, newPassword } }),
+  finishGuide: (token) => request('PUT', '/me/guide', { token }),
   deleteAccount: (token, password) => request('POST', '/me/delete', { token, body: { password } }),
   savePlan: (token, targetDay, day) => request('PUT', '/me/plan', { token, body: { targetDay, day } }),
   removePlan: (token) => request('DELETE', '/me/plan', { token }),

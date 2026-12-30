@@ -18,7 +18,7 @@ export async function signup(req, res) {
 
   let user;
   try {
-    user = await User.create({ name, username, email, passwordHash });
+    user = await User.create({ name, username, email, passwordHash, showGuide: true });
   } catch (error) {
     throw explainDuplicate(error);
   }
@@ -86,6 +86,12 @@ export async function changePassword(req, res) {
   await User.updateOne({ _id: req.user._id }, { $set: { passwordHash } });
   // Someone who knew the old password may be signed in on another device.
   await Session.deleteMany({ userId: req.user._id, _id: { $ne: req.session._id } });
+  res.status(204).end();
+}
+
+// The student finished or skipped the guide, on the website or in the app.
+export async function finishGuide(req, res) {
+  await User.updateOne({ _id: req.user._id }, { $set: { showGuide: false } });
   res.status(204).end();
 }
 

@@ -1,5 +1,6 @@
 import { Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import { Button } from './components/Button.jsx';
+import { Guide } from './components/Guide.jsx';
 import { Layout } from './components/Layout.jsx';
 import { useStudy } from './context/StudyContext.jsx';
 import { Account } from './pages/Account.jsx';
@@ -13,9 +14,11 @@ import { StepPage } from './pages/StepPage.jsx';
 import { StudyPath } from './pages/StudyPath.jsx';
 import { Today } from './pages/Today.jsx';
 import { Together } from './pages/Together.jsx';
+import { Welcome } from './pages/Welcome.jsx';
 
 export function App() {
-  const { status } = useStudy();
+  const { status, isGuideOpen } = useStudy();
+  const { pathname } = useLocation();
   return (
     <Layout>
       {status === 'loading' ? (
@@ -23,6 +26,7 @@ export function App() {
       ) : (
         <Routes>
           <Route element={<SignedOutOnly />}>
+            <Route path="/welcome" element={<Welcome />} />
             <Route path="/signup" element={<SignIn key="signup" isNew />} />
             <Route path="/signin" element={<SignIn key="signin" />} />
           </Route>
@@ -43,19 +47,20 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
+      {isGuideOpen && !pathname.startsWith('/join') && <Guide />}
     </Layout>
   );
 }
 
-// An invite link is kept in the address while a new student signs up.
+// An invite link is kept in the address while a student logs in or registers.
 const INVITE_LINK = /^\/join\/\d{6}$/;
 
 function SignedInOnly() {
-  const { status, hasAccount } = useStudy();
+  const { status } = useStudy();
   const { pathname } = useLocation();
   if (status !== 'signed-out') return <Outlet />;
   const next = INVITE_LINK.test(pathname) ? `?next=${pathname}` : '';
-  return <Navigate to={`/${hasAccount ? 'signin' : 'signup'}${next}`} replace />;
+  return <Navigate to={`/welcome${next}`} replace />;
 }
 
 function SignedOutOnly() {

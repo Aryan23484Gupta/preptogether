@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { Button } from '../../components/Button.jsx';
 import { Chips } from '../../components/Chips.jsx';
 import { Field } from '../../components/Field.jsx';
@@ -9,6 +10,7 @@ import { StepCard } from '../../components/StepCard.jsx';
 import { T } from '../../components/Text.jsx';
 import { allTopics, countDone, isInPaper, nextTopic, plural } from '../../context/progress.js';
 import { useStudy } from '../../context/StudyContext.jsx';
+import { colors } from '../../theme.js';
 
 export default function StudyPath() {
   const { stream, me, partner } = useStudy();
@@ -80,7 +82,7 @@ export default function StudyPath() {
       )}
 
       {steps.map(({ step, number, shown }, index) => [
-        !paper && step.section !== steps[index - 1]?.step.section && <T key={step.section} kind="h2">{step.section}</T>,
+        !paper && step.section !== steps[index - 1]?.step.section && <SectionHead key={step.section} name={step.section} />,
         <StepCard
           key={step.id}
           step={step}
@@ -94,3 +96,23 @@ export default function StudyPath() {
     </Page>
   );
 }
+
+// The name of a paper and how much of it is done, also while a search or filter is on.
+function SectionHead({ name }) {
+  const { stream, me } = useStudy();
+  const topics = stream.steps.filter((step) => step.section === name).flatMap((step) => step.topics);
+  const count = countDone(topics, me.done);
+  return (
+    <View style={styles.section}>
+      <T kind="h2">{name}</T>
+      <T kind="muted">{count} of {topics.length} topics done</T>
+      <View style={styles.bar}><View style={[styles.fill, { width: `${(count / topics.length) * 100}%` }]} /></View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: { gap: 4, marginTop: 8 },
+  bar: { height: 8, marginTop: 4, borderRadius: 4, overflow: 'hidden', backgroundColor: '#CDD6F2' },
+  fill: { height: 8, borderRadius: 4, backgroundColor: colors.me },
+});

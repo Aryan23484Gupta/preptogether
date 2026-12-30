@@ -38,30 +38,54 @@ You do not have to write any address. The app finds the server on the computer t
 - If you changed `PORT` in `server/.env`, copy `.env.example` to `.env` here and write the full address,
   for example `EXPO_PUBLIC_API_URL=http://192.168.1.5:5001`. Then start the app again.
 
-## 2. Use the online server
+## 2. The address of the online server
 
-When the site is online, copy `.env.example` to `.env` and write its address:
+The installed app always uses `extra.apiUrl` in `app.json`. Now it is `https://preptogether.onrender.com`.
+If the server moves, change it there and send an update (part 3).
+
+`.env` is only for `npm start`. Leave `EXPO_PUBLIC_API_URL` empty to use the server on your computer, or write
+the online address there. Never put a password or the MongoDB string in `.env` or `app.json`. Everyone who has
+the app can read them.
+
+## 3. Send an update without a new APK
+
+Phones with version 1.1.0 or newer get your changes over the internet:
 
 ```
-EXPO_PUBLIC_API_URL=https://your-site.onrender.com
+cd mobile
+npm install
+npx eas-cli login
+npm run update
 ```
 
-Stop `npm start` and start it again. Never put a password or the MongoDB string in this file. Everyone
-who has the app can read it.
+Write a short message when it asks for one. The first time, it also makes the channel `production` on expo.dev.
+On the phone, the app downloads the update when it is opened. Then the Today screen shows **A new version is
+ready** with an **Update** button. Without a tap, the new version starts the next time the app is opened.
 
-## 3. Make an APK to install and share
+Test your change with `npm start` first, because an update goes to everyone. If an update is bad, run
+`npx eas-cli update:rollback`.
 
-The site must be online first. An installed app cannot find your computer, and Android blocks `http` addresses there.
+**What an update can change:** everything in `src/`, the pictures the screens use, and `extra.apiUrl`.
 
-1. In `eas.json`, change `https://YOUR-SITE.onrender.com` to the address of your site.
-2. In `app.json`, you can change `name` and `package`. The package name cannot change after you publish on Google Play.
-3. Make a free account on https://expo.dev, then run:
+**What needs a new APK (part 4):** the app icon, the name, permissions, a new package with native code, or a new
+Expo version. Then also raise `version` and `versionCode` in `app.json`. Updates go only to phones with the same
+`version`, so do not change `version` when you only want to send an update.
+
+## 4. Make a new APK
+
+1. In `app.json`, raise `version` (for example 1.2.0) and `versionCode` (for example 3).
+2. Use the same signing key as before. It is in `mobile/signing/` on your computer. Android refuses an update
+   with another key, and then everybody must remove the app first. Keep a copy of this folder in a safe place.
+   Never put it on GitHub.
+3. Run:
 
 ```
 npx eas-cli login
+npx eas-cli credentials -p android
 npx eas-cli build -p android --profile apk
 ```
 
+In `credentials`, choose the profile `apk` and give it the key from `mobile/signing/`. You do this only once.
 Expo builds the app on its own computers and gives you a link to the APK. If it asks for Git, install Git, or
 set `EAS_NO_VCS` to `1` first. In PowerShell: `$env:EAS_NO_VCS=1`
 
@@ -69,7 +93,7 @@ set `EAS_NO_VCS` to `1` first. In PowerShell: `$env:EAS_NO_VCS=1`
 
 - `src/app/`: one file for each screen
 - `src/components/`: buttons, cards, circles and other parts
-- `src/context/`: sign-in, progress and saving. The rules for revision, streak and study plan are here.
+- `src/context/`: login, progress and saving. The rules for revision, streak and study plan are here.
 - `src/api/`: the calls to the server
 - `src/theme.js`: colours and fonts
 

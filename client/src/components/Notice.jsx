@@ -17,6 +17,17 @@ export function Notice() {
       {notice && (
         <div key={notice.id} className={`notice notice--${notice.kind}`}>
           <p>{notice.text}</p>
+          {notice.undo && (
+            <button
+              type="button"
+              onClick={() => {
+                notice.undo();
+                clearNotice();
+              }}
+            >
+              Undo
+            </button>
+          )}
           <button type="button" onClick={clearNotice}>Close</button>
         </div>
       )}

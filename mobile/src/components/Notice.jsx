@@ -22,6 +22,18 @@ export function Notice() {
     <View style={[styles.area, { bottom: insets.bottom + 76 }]} pointerEvents="box-none">
       <View style={[styles.notice, notice.kind === 'error' && styles.error]} accessibilityLiveRegion="polite">
         <T kind="medium" color="#FFFFFF" style={styles.text}>{notice.text}</T>
+        {notice.undo && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              notice.undo();
+              clearNotice();
+            }}
+            style={styles.close}
+          >
+            <T kind="bold" color="#FFFFFF">Undo</T>
+          </Pressable>
+        )}
         <Pressable accessibilityRole="button" onPress={clearNotice} style={styles.close}><T kind="bold" color="#FFFFFF">Close</T></Pressable>
       </View>
     </View>

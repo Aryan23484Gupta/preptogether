@@ -35,13 +35,13 @@ export function Page({ title, lead, hasLogo = false, hasBack = false, hasAccount
         refreshControl={isSignedIn ? <RefreshControl refreshing={isPulling} onRefresh={pull} colors={[colors.me]} tintColor={colors.me} /> : undefined}
       >
         <View style={styles.head}>
-          {hasLogo && <Image source={logo} style={styles.logo} accessible={false} />}
           {hasBack && (
             <Pressable accessibilityRole="button" onPress={goBack} style={styles.back}>
               <Icon name="back" color={colors.me} />
               <T kind="medium" color={colors.me}>Back</T>
             </Pressable>
           )}
+          {hasLogo && <Image source={logo} style={styles.logo} accessible={false} />}
           <View style={styles.titleLine}>
             <T kind="h1" style={styles.title}>{title}</T>
             {hasAccountLink && <AccountLink />}

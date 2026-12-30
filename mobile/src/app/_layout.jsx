@@ -8,8 +8,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import logo from '../../assets/icon.png';
 import { Button } from '../components/Button.jsx';
 import { Notice } from '../components/Notice.jsx';
 import { T } from '../components/Text.jsx';
@@ -39,16 +40,17 @@ export default function RootLayout() {
 }
 
 // Each group of screens exists only for the students who may use it. When that changes,
-// for example after signing out, the app goes to `home`.
+// for example after logging out, the app goes to `home`.
 function Screens() {
-  const { status, stream, hasAccount } = useStudy();
+  const { status, stream } = useStudy();
   if (status === 'loading') return <Loading />;
 
   const isSignedOut = status === 'signed-out';
-  const home = isSignedOut ? (hasAccount ? 'signin' : 'signup') : stream ? '(tabs)' : 'exams';
+  const home = isSignedOut ? 'welcome' : stream ? '(tabs)' : 'exams';
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }}>
       <Stack.Protected guard={isSignedOut} redirectTo={home}>
+        <Stack.Screen name="welcome" />
         <Stack.Screen name="signin" />
         <Stack.Screen name="signup" />
       </Stack.Protected>
@@ -71,13 +73,17 @@ function Loading() {
   const { isOnline, refresh, signOut } = useStudy();
   return (
     <View style={styles.loading}>
+      <Image source={logo} style={styles.logo} accessible={false} />
       {isOnline ? (
-        <T kind="muted">Loading your answer sheet…</T>
+        <>
+          <ActivityIndicator size="large" color={colors.me} />
+          <T kind="muted">Loading your answer sheet…</T>
+        </>
       ) : (
         <>
           <T style={styles.center}>We cannot reach the server right now. Your progress is safe there.</T>
           <Button style={styles.middle} onPress={refresh}>Try again</Button>
-          <Button kind="link" style={styles.middle} onPress={signOut}>Sign out</Button>
+          <Button kind="link" style={styles.middle} onPress={signOut}>Log out</Button>
         </>
       )}
     </View>
@@ -86,6 +92,7 @@ function Loading() {
 
 const styles = StyleSheet.create({
   loading: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16, padding: 24, backgroundColor: colors.page },
+  logo: { width: 88, height: 88, borderRadius: 22 },
   center: { textAlign: 'center' },
   middle: { alignSelf: 'center' },
 });
