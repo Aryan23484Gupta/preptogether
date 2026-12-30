@@ -20,6 +20,7 @@ export function SignInForm({ isNew = false }) {
 
   return (
     <Page
+      hasLogo
       title={isNew ? 'Create your account' : 'Sign in'}
       lead={isNew ? 'Prepare for the same exam with a friend. Each topic you finish fills a circle, and you both see it.' : 'Your answer sheet is waiting.'}
     >

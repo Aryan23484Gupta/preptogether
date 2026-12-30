@@ -13,7 +13,10 @@ export function Layout({ children }) {
       <a className="skip-link" href="#content">Skip to the page</a>
       <header className="top-bar">
         <div className="top-bar__inner">
-          <Link className="brand" to="/">{SITE_NAME}</Link>
+          <Link className="brand" to="/">
+            <img src="/favicon.svg" alt="" width="34" height="34" />
+            <span className="brand__name">{SITE_NAME}</span>
+          </Link>
           {stream && <Menu />}
           {isSignedIn && (
             <div className="top-bar__account">

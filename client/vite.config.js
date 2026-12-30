@@ -16,7 +16,8 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       port: 5173,
-      proxy: { '/api': `http://localhost:${PORT}` },
+      // proxy: { '/api': `http://localhost:${PORT}` },
+      proxy: { '/api': `https://preptogether.onrender.com` },
     },
   };
 });

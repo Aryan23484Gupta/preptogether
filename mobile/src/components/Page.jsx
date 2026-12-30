@@ -1,14 +1,15 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { Image, KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import logo from '../../assets/icon.png';
 import { useStudy } from '../context/StudyContext.jsx';
 import { colors } from '../theme.js';
 import { Icon } from './Icon.jsx';
 import { T } from './Text.jsx';
 
 // The frame of every screen. Pull down to get the newest progress.
-export function Page({ title, lead, hasBack = false, hasAccountLink = false, children }) {
+export function Page({ title, lead, hasLogo = false, hasBack = false, hasAccountLink = false, children }) {
   const { status, refresh, isOnline } = useStudy();
   const insets = useSafeAreaInsets();
   const [isPulling, setIsPulling] = useState(false);
@@ -34,6 +35,7 @@ export function Page({ title, lead, hasBack = false, hasAccountLink = false, chi
         refreshControl={isSignedIn ? <RefreshControl refreshing={isPulling} onRefresh={pull} colors={[colors.me]} tintColor={colors.me} /> : undefined}
       >
         <View style={styles.head}>
+          {hasLogo && <Image source={logo} style={styles.logo} accessible={false} />}
           {hasBack && (
             <Pressable accessibilityRole="button" onPress={goBack} style={styles.back}>
               <Icon name="back" color={colors.me} />
@@ -66,6 +68,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: colors.page },
   content: { gap: 16, paddingHorizontal: 16, width: '100%', maxWidth: 640, alignSelf: 'center' },
   head: { gap: 4 },
+  logo: { width: 72, height: 72, borderRadius: 16, marginBottom: 8 },
   titleLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
   title: { flexShrink: 1 },
   back: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingRight: 12 },

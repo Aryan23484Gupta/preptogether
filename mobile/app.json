@@ -10,12 +10,12 @@
     "ios": { "bundleIdentifier": "com.preptogether.app", "supportsTablet": true },
     "android": {
       "package": "com.preptogether.app",
-      "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "backgroundColor": "#FFFFFF" }
+      "adaptiveIcon": { "foregroundImage": "./assets/icon-front.png", "monochromeImage": "./assets/icon-mono.png", "backgroundColor": "#191D3A" }
     },
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      ["expo-splash-screen", { "image": "./assets/icon-front.png", "backgroundColor": "#EDF1F8", "imageWidth": 200 }],
+      ["expo-splash-screen", { "image": "./assets/icon-front.png", "backgroundColor": "#191D3A", "imageWidth": 200 }],
       "@react-native-community/datetimepicker"
     ]
   }
