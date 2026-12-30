@@ -108,7 +108,14 @@ These steps are for [Render](https://render.com). Other Node.js hosts work in th
    Then only the database password protects your data, so make it long and random.
 6. Deploy, then open the address that Render gives you.
 
-A free service may go to sleep when nobody uses it. The first page then takes longer to open.
+Render stops a free server after 15 minutes without a visit. To prevent this, the server visits its own
+address every 10 minutes. This starts by itself on Render and does nothing on your computer.
+
+- A free Render workspace has 750 hours a month for all its free servers together. One server that is always
+  awake uses up to 744. **If a second free server also runs in the same workspace, the hours can run out, and
+  Render then stops all of them until the next month.**
+- To turn it off, add the environment variable `KEEP_AWAKE` with the value `0` on Render.
+- If the server stops for another reason, it cannot wake itself. The next visitor waits about a minute.
 
 To test this mode on your own computer: run `npm run build` in `client`, run `npm start` in `server`,
 and open http://localhost:5000.

@@ -31,6 +31,9 @@ export function createRoutes() {
   const router = Router();
   const limits = createLimits();
 
+  // A very small answer without the database. The server visits it to stay awake on Render.
+  router.get('/health', (req, res) => res.json({ ok: true }));
+
   router.get('/exams', listExams);
 
   router.post('/auth/signup', requireBody, signup);
